@@ -222,11 +222,12 @@ body {
     transform: scale(1.2);
 }
 
-/* Hero Image with floating tech badges */
+/* Hero Image  */
 .hero-image {
     flex: 1 1 400px;
     display: flex;
     justify-content: center;
+    align-items: center;
     position: relative;
 }
 
@@ -239,8 +240,9 @@ body {
 }
 
 .image-placeholder img {
-    width: 450px;
-    height: 450px;
+      width: 100%;
+    max-width: 450px; /* keeps it large on desktops */
+    height: auto; /* maintains aspect ratio */
     border-radius: 50%;
     object-fit: cover;
     box-shadow: 0 15px 40px rgba(0,0,0,0.3);
@@ -251,6 +253,48 @@ body {
     transform: scale(1.05) rotate(2deg);
     box-shadow: 0 20px 50px rgba(0,0,0,0.4);
 }
+
+/* On smaller screens, stack content and resize image */
+@media (max-width: 768px) {
+    .hero-container {
+        flex-direction: column; /* stack text above image */
+        text-align: center;
+    }
+
+    .hero-content, .hero-image {
+        max-width: 100%;
+    }
+
+    .hero-image {
+        margin-top: 30px;
+    }
+
+    .image-circle {
+        padding: 10px; /* smaller padding on mobile */
+    }
+
+    .image-placeholder img {
+        max-width: 300px; /* smaller image on phones */
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
 
 /* Floating tech badges */
 .tech-badge {
@@ -394,6 +438,31 @@ section {
     opacity: 1;
     transform: translateX(0);
 }
+
+.cv-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.cv-buttons a {
+  flex: 1 1 200px;
+  text-align: center;
+  padding: 10px 20px;
+}
+
+@media (max-width: 600px) {
+  .cv-buttons {
+    flex-direction: column;
+  }
+
+  .cv-buttons a {
+    width: 100%;
+  }
+}
+
 
 
 
